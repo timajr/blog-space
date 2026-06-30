@@ -1,0 +1,28 @@
+{
+  "name": "blog-space",
+  "version": "1.0.0",
+  "description": "A small full-stack blog app with registration, login, posting, and reading.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest",
+    "check": "node --check server.js && node --check src/app.js && node --check public/js/app.js"
+  },
+  "keywords": [
+    "blog",
+    "node",
+    "fullstack"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "nodemailer": "^9.0.3",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2"
+  }
+}

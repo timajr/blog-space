@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BlogSpace</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="BlogSpace home">
+        <span class="brand-mark">B</span>
+        <span>BlogSpace</span>
+      </a>
+      <nav class="nav">
+        <a href="#home">Explore</a>
+        <a href="#write" data-auth-link>Write</a>
+        <button class="ghost-button" id="authButton" type="button">Sign in</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Community publishing</p>
+          <h1>BlogSpace</h1>
+          <p>
+            Share essays, field notes, tutorials, and opinions in a clean reading space built for real voices.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#write">Create a post</a>
+            <a class="secondary-button" href="#feed">Read posts</a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Featured post preview">
+          <span class="panel-kicker">Featured</span>
+          <h2 id="featuredTitle">Fresh ideas from the community</h2>
+          <p id="featuredExcerpt">Loading the latest story...</p>
+        </div>
+      </section>
+
+      <section class="workspace" id="write">
+        <div class="section-heading">
+          <p class="eyebrow">Author studio</p>
+          <h2>Write a new blog</h2>
+        </div>
+        <form class="editor" id="postForm">
+          <label>
+            Title
+            <input name="title" type="text" placeholder="What are you writing about?" maxlength="120" required />
+          </label>
+          <label>
+            Short excerpt
+            <input name="excerpt" type="text" placeholder="A one-line hook for readers" maxlength="180" required />
+          </label>
+          <label>
+            Tags
+            <input name="tags" type="text" placeholder="design, travel, code" maxlength="100" />
+          </label>
+          <label>
+            Body
+            <textarea name="content" placeholder="Write your post..." rows="9" required></textarea>
+          </label>
+          <div class="form-row">
+            <p id="postMessage" class="message" role="status"></p>
+            <button class="primary-button" type="submit">Publish</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="feed-section" id="feed">
+        <div class="section-heading">
+          <p class="eyebrow">Public feed</p>
+          <h2>Read blogs from other people</h2>
+        </div>
+        <div class="feed-tools">
+          <input id="searchInput" type="search" placeholder="Search by title, author, tag, or text" />
+          <select id="sortSelect" aria-label="Sort posts">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title">Title A-Z</option>
+          </select>
+        </div>
+        <div class="post-grid" id="postGrid"></div>
+      </section>
+    </main>
+
+    <dialog class="auth-modal" id="authModal">
+      <form class="auth-card" id="authForm" method="dialog">
+        <button class="close-button" id="closeAuth" type="button" aria-label="Close">x</button>
+        <div class="section-heading compact">
+          <p class="eyebrow" id="authEyebrow">Welcome back</p>
+          <h2 id="authTitle">Sign in</h2>
+        </div>
+        <label id="nameField" hidden>
+          Name
+          <input name="name" type="text" autocomplete="name" />
+        </label>
+        <label id="emailField">
+          Email
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label id="passwordField">
+          Password
+          <input name="password" type="password" autocomplete="current-password" minlength="8" required />
+        </label>
+        <label id="codeField" hidden>
+          Verification code
+          <input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+        </label>
+        <p id="authMessage" class="message" role="alert"></p>
+        <button class="primary-button full" type="submit" id="authSubmit">Sign in</button>
+        <button class="link-button" id="toggleAuth" type="button">Need an account? Register</button>
+      </form>
+    </dialog>
+
+    <template id="postTemplate">
+      <article class="post-card">
+        <div class="post-meta"></div>
+        <h3></h3>
+        <p class="excerpt"></p>
+        <div class="tags"></div>
+        <button class="read-button" type="button">Read blog</button>
+        <p class="content" hidden></p>
+      </article>
+    </template>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>

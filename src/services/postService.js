@@ -19,4 +19,22 @@ async function createPost(user, input) {
   return normalizePost(rows[0]);
 }
 
-module.exports = { createPost, listPosts };
+async function updatePost(user, postId, input) {
+  const { rows } = await pool.query(
+    `
+      UPDATE posts
+      SET title = $1,
+          excerpt = $2,
+          content = $3,
+          tags = $4,
+          updated_at = NOW()
+      WHERE id = $5 AND author_id = $6
+      RETURNING *
+    `,
+    [input.title, input.excerpt, input.content, input.tags, postId, user.id]
+  );
+
+  return rows[0] ? normalizePost(rows[0]) : null;
+}
+
+module.exports = { createPost, listPosts, updatePost };

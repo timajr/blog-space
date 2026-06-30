@@ -3,7 +3,8 @@ const state = {
   token: localStorage.getItem("blogspace_token") || "",
   posts: [],
   authMode: "login",
-  pendingEmail: ""
+  pendingEmail: "",
+  editingPostId: null
 };
 
 const elements = {
@@ -61,6 +62,11 @@ function formatDate(value) {
 function setMessage(element, text, isSuccess = false) {
   element.textContent = text;
   element.classList.toggle("success", isSuccess);
+}
+
+function setEditorMode(post = null) {
+  state.editingPostId = post ? post.id : null;
+  elements.postForm.querySelector('button[type="submit"]').textContent = post ? "Save changes" : "Publish";
 }
 
 function updateAuthUi() {
@@ -155,6 +161,23 @@ function renderPosts() {
       content.hidden = !isHidden;
       readButton.textContent = isHidden ? "Hide blog" : "Read blog";
     });
+
+    if (state.user && post.authorId === state.user.id) {
+      const editButton = document.createElement("button");
+      editButton.className = "read-button";
+      editButton.type = "button";
+      editButton.textContent = "Edit";
+      editButton.addEventListener("click", () => {
+        elements.postForm.elements.title.value = post.title;
+        elements.postForm.elements.excerpt.value = post.excerpt;
+        elements.postForm.elements.tags.value = (post.tags || []).join(", ");
+        elements.postForm.elements.content.value = post.content;
+        setEditorMode(post);
+        setMessage(elements.postMessage, `Editing "${post.title}".`, true);
+        location.hash = "#write";
+      });
+      card.append(editButton);
+    }
 
     elements.postGrid.append(card);
   });
@@ -253,12 +276,18 @@ elements.postForm.addEventListener("submit", async (event) => {
 
   const payload = Object.fromEntries(new FormData(elements.postForm).entries());
   try {
-    await api("/api/posts", {
-      method: "POST",
+    const endpoint = state.editingPostId ? `/api/posts/${state.editingPostId}` : "/api/posts";
+    await api(endpoint, {
+      method: state.editingPostId ? "PUT" : "POST",
       body: JSON.stringify(payload)
     });
     elements.postForm.reset();
-    setMessage(elements.postMessage, "Published. Your blog is now in the public feed.", true);
+    setMessage(
+      elements.postMessage,
+      state.editingPostId ? "Updated. Your changes are now in the public feed." : "Published. Your blog is now in the public feed.",
+      true
+    );
+    setEditorMode();
     await loadPosts();
     location.hash = "#feed";
   } catch (error) {
